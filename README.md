@@ -24,7 +24,7 @@
 - **全量下载**：直接从 Releases 下载 `catalog.json.gz`（~80 MB）：
 
 ```bash
-curl -LO https://github.com/wmefanit/hongguo-data/releases/latest/download/catalog.json.gz
+curl -LO https://github.com/lengzhanbao/hongguo-data/releases/latest/download/catalog.json.gz
 gzip -d catalog.json.gz
 ```
 
@@ -40,3 +40,10 @@ node scripts/build_shard.mjs --shard 1 --part 0 --parts 4 --concurrency 6 --full
 # 合并所有分片并生成全量 + Delta 增量包
 node scripts/merge_catalog.mjs --in-dir ./shards --out-dir ./dist --baseline-catalog ./baseline/catalog.json.gz --from-tag full-20261001 --to-tag full-20261002
 ```
+
+
+## 本仓库的运行与保存
+
+GitHub Actions 每日运行增量构建，定期进行全量审计。构建结果以独立标签发布到 [Releases](https://github.com/lengzhanbao/hongguo-data/releases)，历史版本保留。
+
+初始基线来自 [wmefanit/hongguo-data](https://github.com/wmefanit/hongguo-data/releases/tag/full-20261214-49244258815-1)。Actions 临时附件会按保留期限过期，已发布的 Releases 不受该期限影响。
