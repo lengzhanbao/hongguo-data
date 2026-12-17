@@ -167,7 +167,7 @@ jobs:
             shards/
             shard_${{ matrix.shard }}_${{ matrix.part }}.log
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 1
 
   merge:
     needs: [plan, shard]
@@ -234,11 +234,12 @@ jobs:
           node scripts/merge_catalog.mjs "${ARGS[@]}"
 
       - name: Upload dist artifacts
+        if: ${{ github.event.inputs.publish == 'false' }}
         uses: actions/upload-artifact@v4
         with:
           name: catalog-dist
           path: dist/
-          retention-days: 14
+          retention-days: 1
 
       - name: Publish release
         if: ${{ github.event.inputs.publish != 'false' && (github.event.inputs.limit == '0' || github.event.inputs.limit == '') }}
